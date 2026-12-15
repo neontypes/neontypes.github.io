@@ -27,7 +27,7 @@ export interface PrerenderedPage {
 
 const noop = () => {};
 
-const SITE_URL = (process.env.SITE_URL ?? 'https://neontype.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL ?? 'https://neontypes.github.io').replace(/\/+$/, '');
 
 const STATIC_PAGES: SitePage[] = [
   { name: 'learn' },
