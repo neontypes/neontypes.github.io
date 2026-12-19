@@ -60,9 +60,13 @@ function buildHeadHtml(page) {
 }
 
 function pageUrlFor(page) {
-  return `${process.env.SITE_URL ?? 'https://neontypes.github.io'}${page.path === '/' ? '/' : page.path}`;
-}
+  const siteUrl = (process.env.SITE_URL ?? 'https://neontypes.github.io').replace(/\/+$/, '');
+  const path = page.path === '/'
+    ? '/'
+    : `${page.path.replace(/\/+$/, '')}/`;
 
+  return `${siteUrl}${path}`;
+}
 let homepageWritten = false;
 for (const page of pages) {
   // Replace the shell's existing title/description/social tags with this
