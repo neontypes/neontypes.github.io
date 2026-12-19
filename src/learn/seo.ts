@@ -15,7 +15,14 @@ export interface PageMeta {
   type: 'website' | 'article';
   jsonLd: Record<string, unknown>[];
 }
+function canonicalUrl(origin: string, path: string): string {
+  const base = origin.replace(/\/+$/, '');
+  const normalizedPath = path === '/'
+    ? '/'
+    : `${path.replace(/\/+$/, '')}/`;
 
+  return `${base}${normalizedPath}`;
+}
 type StaticPage = Exclude<SitePage, LearnRoute>;
 
 const STATIC_PAGE_INFO: Record<StaticPage['name'], { label: string; title: string; description: string }> = {
@@ -73,7 +80,7 @@ function breadcrumbList(origin: string, items: { name: string; path: string }[])
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      item: `${origin}${item.path}`,
+      item: canonicalUrl(origin, item.path),
     })),
   };
 }
@@ -99,7 +106,7 @@ export function homePageMeta(origin: string): PageMeta {
 
 function articleMeta(origin: string, article: LearnArticle): PageMeta {
   const path = `/learn/${article.slug}`;
-  const url = `${origin}${path}`;
+  const url = canonicalUrl(origin, path);
   const title = `${article.title} | NEONTYPE Learn`;
   return {
     title,
@@ -175,7 +182,7 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export function applyPageMeta(origin: string, meta: PageMeta) {
-  const url = `${origin}${meta.path}`;
+  const url = canonicalUrl(origin, meta.path);
   document.title = meta.title;
   upsertMeta('name', 'description', meta.description);
   upsertMeta('property', 'og:title', meta.title);
