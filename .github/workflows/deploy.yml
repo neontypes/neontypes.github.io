@@ -40,6 +40,11 @@ jobs:
         env:
           SITE_URL: https://neontypes.github.io
 
+      - name: Check About canonical
+        run: |
+          grep -o '<link rel="canonical" href="[^"]*"' dist/about/index.html
+          grep -o '<meta property="og:url" content="[^"]*"' dist/about/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
