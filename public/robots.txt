@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://neontypes.github.io/sitemap.xml
